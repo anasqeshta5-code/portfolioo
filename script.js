@@ -1,274 +1,202 @@
-// Preloader
-window.addEventListener('load', () => {
-    const preloader = document.getElementById('preloader');
-    preloader.style.opacity = '0';
-    setTimeout(() => {
-        preloader.style.display = 'none';
-    }, 500);
-});
-
-// Navbar Mobile Menu
-const hamburger = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav-menu');
-
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
-});
-
-// Close mobile menu on link click
-document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-    });
-});
-
-// Navbar scroll effects
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 100) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-});
-
-// Scroll Progress Bar
-window.addEventListener('scroll', () => {
-    const progress = document.getElementById('progress-bar');
-    const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-    progress.style.width = scrolled + '%';
-});
-
-// Active nav link on scroll
-const sections = document.querySelectorAll('section');
-const navLinks = document.querySelectorAll('.nav-link');
-
-window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (scrollY >= (sectionTop - 200)) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
-});
-
-// Typing Effect
-function typeWriter(element, text, speed = 100) {
-    let i = 0;
-    element.innerHTML = '';
-    function type() {
-        if (i < text.length) {
-            element.innerHTML += text.charAt(i);
-            i++;
-            setTimeout(type, speed);
-        }
-    }
-    type();
+const translations = {
+en: {
+navHome:"Home",navAbout:"About",navExpertise:"Expertise",navProjects:"Projects",navAsd:"ASD",navContact:"Contact",letsTalk:"Let's talk",
+eyebrow:"SOFTWARE ENGINEERING · CREATIVE DEVELOPMENT",hello:"Hello, I'm",heroTitle:"Digital mind.<br><em>Creative vision.</em>",heroDesc:"I’m a software engineering student and creative developer exploring the space where technology, design, and meaningful digital experiences meet.",exploreWork:"Explore my work",connect:"Let’s connect",scrollExplore:"SCROLL TO EXPLORE",building:"BUILDING THE FUTURE",
+aboutLabel:"A LITTLE ABOUT ME",aboutOverline:"BEYOND THE CODE",aboutTitle:"I turn curiosity<br>into <span class='gradient-text'>possibility.</span>",aboutText:"I’m Anas Qeshta — a software engineering student with a strong interest in development, visual design, and the craft of building digital products. I enjoy learning, experimenting, and bringing ideas to life through technology.",quote:"Great things begin with a simple idea. Exceptional things happen when you build it.",
+identityLabel:"THREE DIMENSIONS",identityOverline:"HOW I THINK & CREATE",identityTitle:"One mind.<br><span class='gradient-text'>Three dimensions.</span>",engineering:"Engineering Mind",engineeringText:"Logic, problem-solving, programming, and the curiosity to understand how things work under the surface.",creative:"Creative Vision",creativeText:"A passion for clean interfaces, thoughtful visual systems, and experiences that feel as good as they work.",entrepreneur:"Entrepreneurial Spirit",entrepreneurText:"Building a brand, exploring ideas, and turning creative ambition into meaningful work through ASD.",
+skillsLabel:"TOOLS & CRAFT",skillsOverline:"MY CREATIVE TOOLKIT",skillsTitle:"Curiosity is<br>my <span class='gradient-text'>stack.</span>",skillsText:"A growing toolkit shaped by practice, experimentation, and continuous learning.",editableSkills:"Professional",skillsNote:"Technology list is editable. Keep only the tools you actively use and can confidently discuss.",
+codeLabel:"A GLIMPSE INTO MY PROCESS",codeTitle:"Ideas become<br><span class='gradient-text'>interfaces.</span>",codeText:"A small window into the mindset behind every digital experience: start with a clear idea, write thoughtful code, and keep refining.",
+projectsLabel:"SELECTED WORK",projectsOverline:"MADE WITH INTENTION",projectsTitle:"Ideas in<br><span class='gradient-text'>progress.</span>",projectsText:"Explore selected projects and open a project to view its gallery.",filterAll:"All",filterDev:"Development",filterDesign:"Design",filterBrand:"Branding",projectOneTitle:"Project One — ASD Interfaces",projectOneDescription:"Design and development of interfaces and a digital identity for the ASD project.",viewProject:"View Project",projectDetails:"PROJECT DETAILS",projectCategoryDesign:"DESIGN",projectCategoryBranding:"BRANDING",brandTitle:"Visual Identity & Branding",brandDescription:"A collection of creative work spanning visual identities, logo design, color direction, and cohesive brand design systems.",brandGalleryLabel:"SELECTED BRAND WORK",brandGalleryHint:"Explore the full identity collection. Select any piece to view it up close.",brandGalleryCount:"9 selected pieces",brandBack:"← Back to projects",brandImageLabel:"Open branding image",brandImageError:"This image could not be loaded.",previousImage:"Previous image",nextImage:"Next image",zoomImage:"Zoom image",closeProject:"Close project details",closeImage:"Close image",
+asdLabel:"A BRAND WITH A VISION",asdTitle:"Beyond ideas.<br><span class='gradient-text'>Into innovation.</span>",asdText:"ASD is my creative digital brand — a space for design, technology, and building thoughtful digital experiences. A growing vision with room for bigger ideas.",discoverAsd:"Discover ASD",
+philosophyLabel:"A PERSONAL PHILOSOPHY",philosophy:"I don't just want to use technology. <span>I want to create with it, shape it, and build something that matters.</span>",
+contactLabel:"LET'S MAKE SOMETHING MATTER",contactOverline:"HAVE AN IDEA?",contactTitle:"Let's build<br><span class='gradient-text'>what's next.</span>",contactText:"Have a project, an idea, or simply want to connect? My inbox is open.",footerLine:"Designed with vision. Built with purpose.",backTop:"BACK TO TOP ↑"
+},
+ar: {
+navHome:"الرئيسية",navAbout:"من أنا",navExpertise:"مجالاتي",navProjects:"أعمالي",navAsd:"ASD",navContact:"تواصل معي",letsTalk:"لنتحدث",
+eyebrow:"هندسة البرمجيات · التطوير الإبداعي",hello:"مرحباً، أنا",heroTitle:"عقل تقني.<br><em>رؤية إبداعية.</em>",heroDesc:"أنا أنس قشطة، طالب هندسة برمجيات ومطور مهتم بالإبداع، أستكشف المساحة التي تلتقي فيها التكنولوجيا بالتصميم والتجارب الرقمية ذات المعنى.",exploreWork:"استكشف أعمالي",connect:"تواصل معي",scrollExplore:"مرر لاكتشاف المزيد",building:"نبني المستقبل",
+aboutLabel:"نبذة عني",aboutOverline:"ما وراء الأكواد",aboutTitle:"أحوّل الفضول<br>إلى <span class='gradient-text'>إمكانيات.</span>",aboutText:"أنا أنس قشطة، طالب هندسة برمجيات، لدي اهتمام كبير بالتطوير والتصميم البصري وصناعة المنتجات الرقمية. أحب التعلم والتجربة وتحويل الأفكار إلى واقع باستخدام التكنولوجيا.",quote:"الأشياء العظيمة تبدأ بفكرة بسيطة، والاستثنائية تحدث عندما تبنيها.",
+identityLabel:"ثلاثة أبعاد",identityOverline:"كيف أفكر وأبدع",identityTitle:"عقل واحد.<br><span class='gradient-text'>ثلاثة أبعاد.</span>",engineering:"عقلية هندسية",engineeringText:"المنطق وحل المشكلات والبرمجة والفضول لفهم ما يحدث خلف الكواليس.",creative:"رؤية إبداعية",creativeText:"شغف بالواجهات الأنيقة والأنظمة البصرية المدروسة والتجارب التي تجمع بين الجمال والسهولة.",entrepreneur:"روح ريادية",entrepreneurText:"بناء علامة تجارية واستكشاف الأفكار وتحويل الطموح الإبداعي إلى عمل ملموس من خلال ASD.",
+skillsLabel:"الأدوات والمهارات",skillsOverline:"عدة الإبداع الخاصة بي",skillsTitle:"الفضول هو<br><span class='gradient-text'>أساس رحلتي.</span>",skillsText:"مجموعة مهارات تتطور بالممارسة والتجربة والتعلم المستمر.",editableSkills:"احترافي",skillsNote:"قائمة التقنيات قابلة للتعديل. احتفظ فقط بالأدوات التي تستخدمها فعلياً ويمكنك الحديث عنها بثقة.",
+codeLabel:"لمحة عن طريقة عملي",codeTitle:"الأفكار تتحول إلى<br><span class='gradient-text'>واجهات.</span>",codeText:"نافذة صغيرة على العقلية خلف كل تجربة رقمية: ابدأ بفكرة واضحة، واكتب كوداً مدروساً، واستمر في التحسين.",
+projectsLabel:"أعمال مختارة",projectsOverline:"صُنعت باهتمام",projectsTitle:"أفكار قيد<br><span class='gradient-text'>التنفيذ.</span>",projectsText:"استكشف المشاريع المختارة وافتح أي مشروع للاطلاع على معرض صوره.",filterAll:"الكل",filterDev:"تطوير",filterDesign:"تصميم",filterBrand:"هويات بصرية",projectOneTitle:"المشروع الأول — واجهات ASD",projectOneDescription:"تصميم وتطوير واجهات وهوية رقمية لمشروع ASD",viewProject:"استعراض المشروع",projectDetails:"تفاصيل المشروع",projectCategoryDesign:"تصميم",projectCategoryBranding:"الهوية البصرية",brandTitle:"الهوية البصرية والتصميم الإبداعي",brandDescription:"مجموعة من الأعمال الإبداعية التي تجمع بين بناء الهويات البصرية، تصميم الشعارات، اختيار الألوان، وتطوير أنظمة تصميم متكاملة للعلامات التجارية.",brandGalleryLabel:"مختارات من أعمال الهوية",brandGalleryHint:"استكشف مجموعة الهويات الكاملة، واضغط على أي عمل لمشاهدته بحجم أكبر.",brandGalleryCount:"٩ أعمال مختارة",brandBack:"العودة إلى المشاريع ←",brandImageLabel:"فتح صورة من أعمال الهوية البصرية",brandImageError:"تعذر تحميل هذه الصورة.",previousImage:"الصورة السابقة",nextImage:"الصورة التالية",zoomImage:"تكبير الصورة",closeProject:"إغلاق تفاصيل المشروع",closeImage:"إغلاق الصورة",
+asdLabel:"علامة برؤية",asdTitle:"ما وراء الأفكار.<br><span class='gradient-text'>نحو الابتكار.</span>",asdText:"ASD هي علامتي الرقمية الإبداعية؛ مساحة للتصميم والتكنولوجيا وبناء تجارب رقمية مدروسة. رؤية تنمو وتتسع لأفكار أكبر.",discoverAsd:"اكتشف ASD",
+philosophyLabel:"فلسفتي الشخصية",philosophy:"لا أريد استخدام التكنولوجيا فحسب. <span>أريد أن أبدع بها، وأشكّلها، وأبني شيئاً له قيمة.</span>",
+contactLabel:"لنجعل الأفكار واقعاً",contactOverline:"لديك فكرة؟",contactTitle:"لنصنع<br><span class='gradient-text'>ما هو قادم.</span>",contactText:"لديك مشروع أو فكرة أو ترغب ببساطة في التواصل؟ يسعدني أن أسمع منك.",footerLine:"رؤية في التصميم. هدف في التنفيذ.",backTop:"العودة للأعلى ↑"
+}};
+let currentLang='en';
+const langSwitch=document.getElementById('langSwitch');
+function setLanguage(lang){
+ currentLang=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.innerHTML=translations[lang][key]});
+ langSwitch.textContent=lang==='en'?'عربي':'English';
+ renderProjects();
+ updateGalleryLanguage();
 }
-
-window.addEventListener('load', () => {
-    const typingTitle = document.getElementById('typing-title');
-    typeWriter(typingTitle, 'Mobile App Development Student', 150);
-});
-
-// Intersection Observer for animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            
-            // Skills progress bars
-            if (entry.target.classList.contains('skill-card')) {
-                const progress = entry.target.querySelector('.progress');
-                const width = progress.getAttribute('data-width');
-                setTimeout(() => {
-                    progress.style.width = width + '%';
-                }, 500);
-            }
-        }
-    });
-}, observerOptions);
-
-// Observe all fade-in elements and skills
-document.querySelectorAll('.hero, .about, .skills, .projects, .asd-section, .contact').forEach(el => {
-    el.classList.add('fade-in');
-    observer.observe(el);
-});
-
-document.querySelectorAll('.skill-card').forEach(card => {
-    observer.observe(card);
-});
-
-// Smooth scrolling for CTA button
-document.querySelector('.cta-btn').addEventListener('click', (e) => {
-    e.preventDefault();
-    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-});
-
-// Project data
-const graphicDesignImages = [
-    '01.jpeg',
-    '02.jpeg',
-    '03.jpeg',
-    '04.jpeg',
-    '05.jpeg',
-    '06.jpeg',
-    '07.jpeg',
-    '08.jpeg',
-    '09.jpeg'
+langSwitch.addEventListener('click',()=>setLanguage(currentLang==='en'?'ar':'en'));
+document.querySelectorAll('.year').forEach(el=>el.textContent=new Date().getFullYear());
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const progress=document.getElementById('scrollProgress');
+window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+'%'},{passive:true});
+const menuToggle=document.getElementById('menuToggle'),nav=document.getElementById('nav');
+menuToggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open))});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false')}));
+const projects=[
+ {id:'asd-interfaces',title:{en:'Project One — ASD Interfaces',ar:'المشروع الأول — واجهات ASD'},description:{en:'Design and development of interfaces and a digital identity for the ASD project.',ar:'تصميم وتطوير واجهات وهوية رقمية لمشروع ASD'},category:'design',images:Array.from({length:15},(_,index)=>`assets/asd/${index+1}.png`)},
+ {id:'brand-identity',title:{en:'Visual Identity & Branding',ar:'الهوية البصرية والتصميم الإبداعي'},description:{en:'A collection of creative work spanning visual identities, logo design, color direction, and cohesive brand design systems.',ar:'مجموعة من الأعمال الإبداعية التي تجمع بين بناء الهويات البصرية، تصميم الشعارات، اختيار الألوان، وتطوير أنظمة تصميم متكاملة للعلامات التجارية.'},category:'branding',cover:'assets/brg/03.jpeg',galleryLayout:'masonry',imageSizes:[[1086,1448],[1054,1492],[1054,1492],[1024,1535],[1179,588],[1254,1254],[1254,1254],[1240,1748],[856,1534]],images:Array.from({length:9},(_,index)=>`assets/brg/${String(index+1).padStart(2,'0')}.jpeg`)}
 ];
+const projectGrid=document.getElementById('projectGrid');
+const projectModal=document.getElementById('projectModal');
+const projectDialog=projectModal.querySelector('.project-dialog');
+const imageLightbox=document.getElementById('imageLightbox');
+const galleryImage=document.getElementById('projectGalleryImage');
+const lightboxImage=document.getElementById('lightboxImage');
+const galleryThumbnails=document.getElementById('projectGalleryThumbnails');
+const brandingGalleryIntro=document.getElementById('brandingGalleryIntro');
+const brandingMasonry=document.getElementById('brandingMasonry');
+const galleryViewer=projectModal.querySelector('.gallery-viewer');
+let activeProject=null,activeImageIndex=0,returnFocus=null,closeModalTimer;
 
-const projectData = [
-    {
-        type: 'web',
-        categories: ['all', 'web'],
-        title: 'My Personal CV Website',
-        subtitle: 'A personal CV website showcasing my profile and skills in a clean, modern, and accessible layout.',
-        href: 'https://anasqeshta5-code.github.io/cv/'
-    },
-    ...Array.from({ length: 15 }, (_, index) => ({
-        type: 'ui',
-        categories: ['all', 'ui'],
-        src: `images/asd/${index + 1}.png`,
-        alt: `UI project ${index + 1}`
-    })),
-    ...graphicDesignImages.map((fileName) => ({
-        type: 'graphic',
-        categories: ['all', 'graphic'],
-        src: `images/design/${fileName}`,
-        alt: ''
-    }))
-];
-
-const projectGrid = document.getElementById('project-grid');
-const filterButtons = document.querySelectorAll('.filter-btn');
-const lightbox = document.createElement('div');
-lightbox.className = 'lightbox';
-lightbox.innerHTML = `
-    <div class="lightbox-content">
-        <button class="lightbox-close" type="button" aria-label="Close image">&times;</button>
-        <img src="" alt="Project preview">
-    </div>
-`;
-document.body.appendChild(lightbox);
-
-const lightboxImage = lightbox.querySelector('img');
-const lightboxClose = lightbox.querySelector('.lightbox-close');
-
-function openLightbox(src) {
-    lightboxImage.src = src;
-    lightbox.classList.add('active');
+function projectCategoryLabel(category){
+ if(category==='design')return translations[currentLang].projectCategoryDesign;
+ if(category==='branding')return translations[currentLang].projectCategoryBranding;
+ return currentLang==='ar'?'تطوير':'DEVELOPMENT';
+}
+function renderProjects(){
+ projectGrid.innerHTML=projects.map((project,index)=>`<article class="project-card reveal${index?' delay-1':''}" data-category="${project.category}" data-project-id="${project.id}">
+  <button class="project-card-action" type="button" aria-label="${translations[currentLang].viewProject}: ${project.title[currentLang]}">
+   <span class="project-card-art${project.cover?' has-cover':''}">${project.cover?`<img class="project-card-cover" src="${project.cover}" alt="" loading="lazy" decoding="async">`:'<span class="project-card-mark">&lt;/&gt;</span>'}<span class="project-card-index">${String(index+1).padStart(2,'0')} / ${projectCategoryLabel(project.category)}</span></span>
+   <span class="project-card-copy"><span class="project-type">${projectCategoryLabel(project.category)}</span><strong>${project.title[currentLang]}</strong><span class="project-description">${project.description[currentLang]}</span><span class="project-view">${translations[currentLang].viewProject}<span aria-hidden="true"> ↗</span></span></span>
+  </button>
+ </article>`).join('');
+ projectGrid.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+ applyProjectFilter();
 }
 
-function closeLightbox() {
-    lightbox.classList.remove('active');
-    lightboxImage.src = '';
+let activeFilter='all';
+function applyProjectFilter(){
+ projectGrid.querySelectorAll('.project-card').forEach(card=>card.classList.toggle('hidden',activeFilter!=='all'&&card.dataset.category!==activeFilter));
 }
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');activeFilter=btn.dataset.filter;applyProjectFilter();
+}));
 
-lightbox.addEventListener('click', (event) => {
-    if (event.target === lightbox || event.target === lightboxClose) {
-        closeLightbox();
-    }
-});
-
-document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && lightbox.classList.contains('active')) {
-        closeLightbox();
-    }
-});
-
-function renderProjects(filter = 'all') {
-    if (!projectGrid) return;
-
-    projectGrid.innerHTML = '';
-
-    const filteredProjects = projectData.filter((project) => project.categories.includes(filter));
-
-    if (filteredProjects.length === 0) {
-        const card = document.createElement('article');
-        card.className = 'project-card project-card--soon';
-        card.innerHTML = `
-            <div>
-                <i class="fas fa-rocket" aria-hidden="true"></i>
-                <h3>Projects Coming Soon</h3>
-                <p>I'm currently working on exciting projects. Stay tuned!</p>
-            </div>
-        `;
-        projectGrid.appendChild(card);
-        return;
-    }
-
-    filteredProjects.forEach((project) => {
-        const card = document.createElement('article');
-        card.className = 'project-card';
-
-        if (project.type === 'web') {
-            card.classList.add('project-card--web');
-            card.innerHTML = `
-                <div class="project-web-preview" aria-hidden="true">
-                    <div class="project-web-window">
-                        <div class="project-web-window-bar"><span></span><span></span><span></span></div>
-                        <div class="project-web-document">
-                            <div class="project-web-avatar"><i class="fas fa-user"></i></div>
-                            <div class="project-web-lines"><span></span><span></span></div>
-                            <div class="project-web-section"><span></span><span></span><span></span></div>
-                        </div>
-                    </div>
-                    <span class="project-web-label">PERSONAL CV</span>
-                </div>
-                <div class="project-web-content">
-                    <span class="project-web-category">Web Development</span>
-                    <h3>${project.title}</h3>
-                    <p>${project.subtitle}</p>
-                    <a class="project-view-button" href="${project.href}" target="_blank" rel="noopener noreferrer">
-                        <span>Live Demo</span>
-                        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
-                </div>
-            `;
-        } else {
-            card.classList.toggle('project-card--graphic', project.type === 'graphic');
-            card.innerHTML = `<img src="${project.src}" alt="${project.alt}" loading="lazy">`;
-            card.addEventListener('click', () => openLightbox(project.src));
-        }
-
-        projectGrid.appendChild(card);
-    });
+function updateGalleryLanguage(){
+ const copy=translations[currentLang];
+ document.getElementById('closeProjectModal').setAttribute('aria-label',copy.closeProject);
+ document.getElementById('previousProjectImage').setAttribute('aria-label',copy.previousImage);
+ document.getElementById('nextProjectImage').setAttribute('aria-label',copy.nextImage);
+ document.getElementById('zoomProjectImage').setAttribute('aria-label',copy.zoomImage);
+ document.getElementById('closeImageLightbox').setAttribute('aria-label',copy.closeImage);
+ document.getElementById('previousLightboxImage').setAttribute('aria-label',copy.previousImage);
+ document.getElementById('nextLightboxImage').setAttribute('aria-label',copy.nextImage);
+ galleryThumbnails.setAttribute('aria-label',currentLang==='ar'?'صور المشروع المصغرة':'Project image thumbnails');
+ document.getElementById('brandingGalleryHint').textContent=copy.brandGalleryHint;
+ document.getElementById('brandingGalleryCount').textContent=copy.brandGalleryCount;
+ if(activeProject){
+  document.getElementById('projectModalCategory').textContent=projectCategoryLabel(activeProject.category);
+  document.getElementById('projectModalTitle').textContent=activeProject.title[currentLang];
+  document.getElementById('projectModalDescription').textContent=activeProject.description[currentLang];
+  galleryThumbnails.querySelectorAll('.gallery-thumb').forEach((thumb,index)=>thumb.setAttribute('aria-label',`${currentLang==='ar'?'عرض الصورة':'Show image'} ${index+1}`));
+  brandingMasonry.querySelectorAll('.masonry-item').forEach((item,index)=>item.setAttribute('aria-label',`${copy.brandImageLabel} ${index+1}`));
+  setActiveImage(activeImageIndex);
+ }
 }
-
-filterButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-        const filterValue = button.getAttribute('data-filter');
-
-        filterButtons.forEach((btn) => btn.classList.toggle('active', btn === button));
-        renderProjects(filterValue);
-    });
+function setActiveImage(index){
+ if(!activeProject)return;
+ activeImageIndex=(index+activeProject.images.length)%activeProject.images.length;
+ const src=activeProject.images[activeImageIndex];
+ galleryImage.src=src;galleryImage.alt=`${activeProject.title[currentLang]} — ${activeImageIndex+1}`;
+ document.getElementById('projectGalleryCounter').textContent=`${activeImageIndex+1} / ${activeProject.images.length}`;
+ galleryThumbnails.querySelectorAll('.gallery-thumb').forEach((thumb,i)=>{
+  const selected=i===activeImageIndex;thumb.classList.toggle('active',selected);thumb.setAttribute('aria-pressed',String(selected));
+ });
+ if(!imageLightbox.hidden){
+  lightboxImage.src=src;lightboxImage.alt=galleryImage.alt;
+  document.getElementById('lightboxCounter').textContent=`${activeImageIndex+1} / ${activeProject.images.length}`;
+ }
+}
+function openProject(project,trigger){
+ clearTimeout(closeModalTimer);activeProject=project;activeImageIndex=0;returnFocus=trigger;
+ const isMasonry=project.galleryLayout==='masonry';
+ projectDialog.classList.toggle('is-masonry',isMasonry);
+ brandingGalleryIntro.hidden=!isMasonry;
+ brandingMasonry.hidden=!isMasonry;
+ galleryViewer.hidden=isMasonry;
+ galleryThumbnails.hidden=isMasonry;
+ document.getElementById('projectModalCategory').textContent=projectCategoryLabel(project.category);
+ document.getElementById('projectModalTitle').textContent=project.title[currentLang];
+ document.getElementById('projectModalDescription').textContent=project.description[currentLang];
+ if(isMasonry){
+  brandingMasonry.innerHTML=project.images.map((src,index)=>{
+   const [width,height]=project.imageSizes[index];
+   return `<button class="masonry-item is-loading" type="button" aria-label="${translations[currentLang].brandImageLabel} ${index+1}" data-image-index="${index}" style="--image-ratio:${width} / ${height}"><span class="masonry-media"><img src="${src}" alt="${project.title[currentLang]} — ${index+1}" loading="lazy" decoding="async"><span class="masonry-error">${translations[currentLang].brandImageError}</span></span><span class="masonry-zoom" aria-hidden="true">↗</span></button>`;
+  }).join('');
+  brandingMasonry.querySelectorAll('.masonry-item img').forEach(image=>{
+   const item=image.closest('.masonry-item');
+   const markLoaded=()=>{item.classList.remove('is-loading');item.classList.add('is-loaded')};
+   image.addEventListener('load',markLoaded,{once:true});
+   image.addEventListener('error',()=>{item.classList.remove('is-loading');item.classList.add('has-error')},{once:true});
+   if(image.complete){
+    if(image.naturalWidth)markLoaded();
+    else{item.classList.remove('is-loading');item.classList.add('has-error')}
+   }
+  });
+ }else{
+  galleryThumbnails.innerHTML=project.images.map((src,index)=>`<button class="gallery-thumb" type="button" aria-label="${currentLang==='ar'?'عرض الصورة':'Show image'} ${index+1}" aria-pressed="false"><img src="${src}" alt="" loading="lazy"></button>`).join('');
+  galleryThumbnails.querySelectorAll('.gallery-thumb').forEach((thumb,index)=>thumb.addEventListener('click',()=>setActiveImage(index)));
+ }
+ setActiveImage(0);projectModal.hidden=false;document.body.classList.add('project-overlay-open');
+ requestAnimationFrame(()=>projectModal.classList.add('is-open'));
+ document.getElementById('closeProjectModal').focus();
+}
+function closeProject(){
+ if(projectModal.hidden)return;
+ projectModal.classList.remove('is-open');imageLightbox.classList.remove('is-open');
+ imageLightbox.hidden=true;
+ document.body.classList.remove('project-overlay-open');
+ closeModalTimer=setTimeout(()=>{projectModal.hidden=true;galleryImage.removeAttribute('src');galleryThumbnails.replaceChildren();brandingMasonry.replaceChildren();activeProject=null;if(returnFocus)returnFocus.focus()},320);
+}
+function openLightbox(){
+ if(!activeProject)return;
+ lightboxImage.src=activeProject.images[activeImageIndex];lightboxImage.alt=galleryImage.alt;
+ document.getElementById('lightboxCounter').textContent=`${activeImageIndex+1} / ${activeProject.images.length}`;
+ imageLightbox.hidden=false;requestAnimationFrame(()=>imageLightbox.classList.add('is-open'));
+ document.getElementById('closeImageLightbox').focus();
+}
+function closeLightbox(){
+ imageLightbox.classList.remove('is-open');
+ setTimeout(()=>{imageLightbox.hidden=true;document.getElementById('zoomProjectImage').focus()},250);
+}
+projectGrid.addEventListener('click',event=>{
+ const trigger=event.target.closest('.project-card-action');if(!trigger)return;
+ const card=trigger.closest('.project-card');const project=projects.find(item=>item.id===card.dataset.projectId);
+ if(project)openProject(project,trigger);
 });
-
+document.getElementById('closeProjectModal').addEventListener('click',closeProject);
+document.getElementById('previousProjectImage').addEventListener('click',()=>setActiveImage(activeImageIndex-1));
+document.getElementById('nextProjectImage').addEventListener('click',()=>setActiveImage(activeImageIndex+1));
+document.getElementById('zoomProjectImage').addEventListener('click',openLightbox);
+document.getElementById('closeImageLightbox').addEventListener('click',closeLightbox);
+document.getElementById('previousLightboxImage').addEventListener('click',()=>setActiveImage(activeImageIndex-1));
+document.getElementById('nextLightboxImage').addEventListener('click',()=>setActiveImage(activeImageIndex+1));
+brandingMasonry.addEventListener('click',event=>{
+ const item=event.target.closest('.masonry-item');
+ if(!item||!activeProject)return;
+ setActiveImage(Number(item.dataset.imageIndex));openLightbox();
+});
+document.getElementById('backToProjects').addEventListener('click',closeProject);
+projectModal.addEventListener('click',event=>{if(event.target===projectModal)closeProject()});
+document.addEventListener('keydown',event=>{
+ if(!projectModal.hidden){
+  if(event.key==='Escape'){event.preventDefault();if(!imageLightbox.hidden)closeLightbox();else closeProject()}
+  else if(event.key==='ArrowLeft')setActiveImage(activeImageIndex+(currentLang==='ar'?1:-1));
+  else if(event.key==='ArrowRight')setActiveImage(activeImageIndex+(currentLang==='ar'?-1:1));
+ }
+});
 renderProjects();
-
-// Button click animation
-document.querySelectorAll('.cta-btn, .social-link, .asd-instagram, .asd-visit-button').forEach(btn => {
-    btn.addEventListener('click', function(e) {
-        this.style.transform = 'scale(0.95)';
-        setTimeout(() => {
-            this.style.transform = '';
-        }, 150);
-    });
-});
+updateGalleryLanguage();
+const sections=[...document.querySelectorAll('main section[id]')];
+const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});
+sections.forEach(section=>navObserver.observe(section));
