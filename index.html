@@ -190,11 +190,11 @@
           <a class="contact-link" href="mailto:anasqeshta5@gmail.com"><span class="contact-icon">✉</span><span><small data-i18n="emailLabel">EMAIL</small><b dir="ltr">anasqeshta5@gmail.com</b></span><span class="link-arrow">↗</span></a>
         </div>
       </div>
-      <form class="contact-form reveal" id="contactForm" novalidate>
+      <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/xqpbazqw" method="POST" novalidate>
         <div class="contact-form-heading">
           <p class="overline" data-i18n="contactFormOverline">A SIMPLE WAY TO REACH ME</p>
           <h3 data-i18n="contactFormTitle">Start a conversation.</h3>
-          <p data-i18n="contactFormNote">This form validates your details and prepares an email draft. It does not send messages directly.</p>
+          <p data-i18n="contactFormNote">Your message will be sent through Formspree.</p>
         </div>
         <div class="contact-form-grid">
           <label><span data-i18n="formName">Name</span><input name="name" type="text" autocomplete="name" maxlength="100" required></label>
@@ -203,9 +203,8 @@
           <label class="form-message"><span data-i18n="formMessage">Message</span><textarea name="message" rows="5" maxlength="3000" required></textarea></label>
         </div>
         <div class="contact-form-actions">
-          <button class="button primary" type="submit" data-i18n="prepareEmail">Prepare email <span>↗</span></button>
+          <button class="button primary" type="submit" data-i18n="prepareEmail">Send message <span>↗</span></button>
           <p class="contact-form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
-          <a class="contact-form-mail" id="contactFormMailLink" href="mailto:anasqeshta5@gmail.com" hidden data-i18n="openEmailApp">Open your email app</a>
         </div>
       </form>
     </section>

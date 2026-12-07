@@ -42,10 +42,11 @@ Object.assign(translations.en,{
  engineeringFoot:'LEARN · BUILD · IMPROVE',creativeFoot:'IMAGINE · DESIGN · REFINE',entrepreneurFoot:'ENVISION · CREATE · GROW',
  skillLanguages:'Programming Language',skillWeb:'Web Development',skillDesign:'Design & UI/UX',skillDesignText:'Interface Design · Prototyping · Visual Systems',skillTools:'Creative Tools',skillWorkflow:'Development Workflow',
  whatsappLabel:'WHATSAPP',personalInstagramLabel:'PERSONAL INSTAGRAM',asdInstagramLabel:'ASD INSTAGRAM',
- contactFormOverline:'A SIMPLE WAY TO REACH ME',contactFormTitle:'Start a conversation.',contactFormNote:'This form validates your details and prepares an email draft. It does not send messages directly.',
- formName:'Name',formEmail:'Email',formSubject:'Subject',formMessage:'Message',prepareEmail:'Prepare email',openEmailApp:'Open your email app',
+ contactFormOverline:'A SIMPLE WAY TO REACH ME',contactFormTitle:'Start a conversation.',contactFormNote:'Your message will be sent through Formspree.',
+ formName:'Name',formEmail:'Email',formSubject:'Subject',formMessage:'Message',prepareEmail:'Send message <span>↗</span>',openEmailApp:'Open your email app',
  contactFormInvalid:'Please complete each field with a valid name, email address, subject, and message.',
- contactFormReady:'Your email draft is ready. This site has no sending backend; open the email link below and send it from your email app.',
+ contactFormReady:'Your message was accepted by Formspree. Email delivery may take a little time.',
+ contactFormSending:'Sending your message…',contactFormError:'We could not send your message. Check your connection and try again; your entries are still here.',
  mailSubjectPrefix:'Portfolio inquiry',mailName:'Name',mailEmail:'Email',mailMessage:'Message'
 });
 Object.assign(translations.ar,{
@@ -67,13 +68,14 @@ Object.assign(translations.ar,{
  engineeringFoot:'تعلّم · ابنِ · طوّر',creativeFoot:'تخيّل · صمّم · حسّن',entrepreneurFoot:'استكشف · أبدع · تطوّر',
  skillLanguages:'لغة برمجة',skillWeb:'تطوير الويب',skillDesign:'التصميم وتجربة المستخدم',skillDesignText:'تصميم الواجهات · النماذج الأولية · الأنظمة البصرية',skillTools:'أدوات إبداعية',skillWorkflow:'أدوات وسير العمل',
  whatsappLabel:'واتساب',personalInstagramLabel:'إنستغرام الشخصي',asdInstagramLabel:'إنستغرام ASD',
- contactFormOverline:'طريقة سهلة للتواصل',contactFormTitle:'لنبدأ حواراً.',contactFormNote:'يتحقق هذا النموذج من بياناتك ويجهّز مسودة بريد إلكتروني، لكنه لا يرسل الرسائل مباشرة.',
- formName:'الاسم',formEmail:'البريد الإلكتروني',formSubject:'الموضوع',formMessage:'الرسالة',prepareEmail:'تجهيز الرسالة',openEmailApp:'فتح تطبيق البريد',
+ contactFormOverline:'طريقة سهلة للتواصل',contactFormTitle:'لنبدأ حواراً.',contactFormNote:'سيتم إرسال رسالتك عبر Formspree مباشرة بعد الإرسال.',
+ formName:'الاسم',formEmail:'البريد الإلكتروني',formSubject:'الموضوع',formMessage:'الرسالة',prepareEmail:'إرسال الرسالة <span>↗</span>',openEmailApp:'فتح تطبيق البريد',
  contactFormInvalid:'يرجى تعبئة جميع الحقول باسم وبريد إلكتروني صحيحين، مع الموضوع والرسالة.',
- contactFormReady:'مسودة البريد جاهزة. لا يملك هذا الموقع خدمة إرسال؛ افتح رابط البريد أدناه وأرسل الرسالة من تطبيقك.',
+ contactFormReady:'تم استلام رسالتك بنجاح عبر Formspree. قد يستغرق وصولها إلى البريد بعض الوقت.',
+ contactFormSending:'جارٍ إرسال الرسالة…',contactFormError:'تعذّر إرسال رسالتك. تحقّق من الاتصال وحاول مجدداً؛ ستبقى بياناتك محفوظة في النموذج.',
  mailSubjectPrefix:'رسالة عبر الموقع',mailName:'الاسم',mailEmail:'البريد الإلكتروني',mailMessage:'الرسالة'
 });
-let currentLang='en';
+let currentLang='en',isSubmitting=false;
 const langSwitch=document.getElementById('langSwitch');
 function setLanguage(lang){
  currentLang=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
@@ -90,11 +92,10 @@ function setLanguage(lang){
  langSwitch.textContent=lang==='en'?'عربي':'English';
  langSwitch.setAttribute('aria-label',translations[lang].switchLanguage);
  menuToggle.setAttribute('aria-label',nav.classList.contains('open')?translations[lang].menuClose:translations[lang].menuOpen);
- if(contactFormStatus.classList.contains('is-error'))contactFormStatus.textContent=translations[lang].contactFormInvalid;
- if(contactFormStatus.classList.contains('is-success')){
-  contactFormStatus.textContent=translations[lang].contactFormReady;
-  updateContactDraft();
- }
+ if(isSubmitting)contactFormStatus.textContent=translations[lang].contactFormSending;
+ else if(contactFormStatus.classList.contains('is-invalid'))contactFormStatus.textContent=translations[lang].contactFormInvalid;
+ else if(contactFormStatus.classList.contains('is-error'))contactFormStatus.textContent=translations[lang].contactFormError;
+ else if(contactFormStatus.classList.contains('is-success'))contactFormStatus.textContent=translations[lang].contactFormReady;
  renderProjects();
  updateGalleryLanguage();
 }
@@ -272,39 +273,53 @@ document.addEventListener('keydown',event=>{
 });
 const contactForm=document.getElementById('contactForm');
 const contactFormStatus=document.getElementById('contactFormStatus');
-const contactFormMailLink=document.getElementById('contactFormMailLink');
 const contactFormFields=[...contactForm.querySelectorAll('[required]')];
-function updateContactDraft(){
- const name=contactForm.elements.name.value.trim();
- const email=contactForm.elements.email.value.trim();
- const subject=contactForm.elements.subject.value.trim();
- const message=contactForm.elements.message.value.trim();
- const emailBody=`${translations[currentLang].mailName}: ${name}\n${translations[currentLang].mailEmail}: ${email}\n\n${translations[currentLang].mailMessage}:\n${message}`;
- contactFormMailLink.href=`mailto:anasqeshta5@gmail.com?subject=${encodeURIComponent(`${translations[currentLang].mailSubjectPrefix}: ${subject}`)}&body=${encodeURIComponent(emailBody)}`;
-}
-contactForm.addEventListener('submit',event=>{
+const contactSubmitButton=contactForm.querySelector('button[type="submit"]');
+contactForm.addEventListener('submit',async event=>{
  event.preventDefault();
+ if(isSubmitting)return;
  const invalidField=contactFormFields.find(field=>!field.value.trim()||!field.checkValidity());
  if(invalidField){
-  contactFormMailLink.hidden=true;
   contactFormStatus.textContent=translations[currentLang].contactFormInvalid;
-  contactFormStatus.className='contact-form-status is-error';
+  contactFormStatus.className='contact-form-status is-invalid';
   invalidField.setAttribute('aria-invalid','true');
   invalidField.focus();
   invalidField.reportValidity();
   return;
  }
  contactFormFields.forEach(field=>field.removeAttribute('aria-invalid'));
- updateContactDraft();
- contactFormMailLink.hidden=false;
- contactFormStatus.textContent=translations[currentLang].contactFormReady;
- contactFormStatus.className='contact-form-status is-success';
+ isSubmitting=true;
+ contactSubmitButton.disabled=true;
+ contactFormStatus.textContent=translations[currentLang].contactFormSending;
+ contactFormStatus.className='contact-form-status is-loading';
+ const formData=new FormData(contactForm);
+ formData.set('_subject',contactForm.elements.subject.value.trim());
+ const controller=new AbortController();
+ const timeoutId=setTimeout(()=>controller.abort(),15000);
+ try{
+  const response=await fetch(contactForm.action,{method:'POST',body:formData,headers:{Accept:'application/json'},signal:controller.signal});
+  const result=await response.json();
+  if(!response.ok||!result||result.ok!==true)throw new Error(`Formspree rejected the submission (HTTP ${response.status})`);
+  contactForm.reset();
+  contactFormStatus.textContent=translations[currentLang].contactFormReady;
+  contactFormStatus.className='contact-form-status is-success';
+ }catch(error){
+  console.error('Formspree contact submission failed.',error);
+  contactFormStatus.textContent=translations[currentLang].contactFormError;
+  contactFormStatus.className='contact-form-status is-error';
+ }finally{
+  clearTimeout(timeoutId);
+  isSubmitting=false;
+  contactSubmitButton.disabled=false;
+  contactSubmitButton.innerHTML=translations[currentLang].prepareEmail;
+ }
 });
 contactFormFields.forEach(field=>field.addEventListener('input',()=>{
  field.removeAttribute('aria-invalid');
- contactFormStatus.textContent='';
- contactFormStatus.className='contact-form-status';
- contactFormMailLink.hidden=true;
+ if(contactFormStatus.classList.contains('is-invalid')||contactFormStatus.classList.contains('is-error')){
+  contactFormStatus.textContent='';
+  contactFormStatus.className='contact-form-status';
+ }
 }));
 renderProjects();
 updateGalleryLanguage();

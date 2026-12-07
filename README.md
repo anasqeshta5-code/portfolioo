@@ -21,7 +21,7 @@ Upload the entire folder to any static hosting provider (Netlify, Vercel static 
 - Scroll reveals and progress indicator.
 - WhatsApp, email, personal Instagram, and ASD Instagram links.
 - Search metadata, Open Graph / Twitter cards, Person structured data, a favicon, robots.txt, and sitemap.xml.
-- A bilingual contact form that validates input and prepares a mailto draft; it does not send messages.
+- A bilingual contact form that validates input and POSTs submissions to Formspree (`https://formspree.io/f/xqpbazqw`).
 
 ## Adding a project
 
@@ -30,7 +30,8 @@ Add a record to the `projects` array in `script.js` with its unique `id`, Englis
 ## Before publishing
 - Verify that the listed skills and tools reflect what you currently use.
 - Add GitHub / LinkedIn links if you want them displayed.
-- Connect a real backend or form service if messages should be submitted without an email app.
+- Confirm the Formspree form is active and its recipient email is verified in the Formspree dashboard.
+- Test the contact form and check the recipient inbox and spam folder; Formspree may require email confirmation on its first submission.
 - Add a real CV PDF before offering a download link; no CV file is currently included.
 - Update canonical, Open Graph, sitemap, and structured-data URLs if the hosting address changes.
 

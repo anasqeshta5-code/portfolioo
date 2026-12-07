@@ -107,12 +107,12 @@ html[dir="rtl"] p{word-break:normal;overflow-wrap:break-word;white-space:normal}
 .contact-form-grid input[type="email"]{direction:ltr;text-align:left}
 .contact-form-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;margin-top:22px}
 .contact-form-actions .button{border:0;color:var(--white);cursor:pointer}
+.contact-form-actions .button:disabled{opacity:.68;cursor:wait;transform:none}
 .contact-form-status{flex:1 1 100%;min-height:0;margin:0;color:var(--muted);font-size:12px;line-height:1.7}
 .contact-form-status:empty{display:none}
-.contact-form-status.is-error{color:#fca5a5}
+.contact-form-status.is-error,.contact-form-status.is-invalid{color:#fca5a5}
+.contact-form-status.is-loading{color:var(--cyan)}
 .contact-form-status.is-success{color:#86efac}
-.contact-form-mail{width:max-content;color:var(--cyan);font-size:12px;text-decoration:underline;text-underline-offset:4px}
-.contact-form-mail[hidden]{display:none}
 .contact-form-grid label:focus-within>span{color:var(--cyan)}
 .project-card-action{display:block}
 html[dir="rtl"] .project-card-action{text-align:right}
