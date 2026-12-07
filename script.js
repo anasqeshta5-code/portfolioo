@@ -23,12 +23,78 @@ asdLabel:"علامة برؤية",asdTitle:"ما وراء الأفكار.<br><spa
 philosophyLabel:"فلسفتي الشخصية",philosophy:"لا أريد استخدام التكنولوجيا فحسب. <span>أريد أن أبدع بها، وأشكّلها، وأبني شيئاً له قيمة.</span>",
 contactLabel:"لنجعل الأفكار واقعاً",contactOverline:"لديك فكرة؟",contactTitle:"لنصنع<br><span class='gradient-text'>ما هو قادم.</span>",contactText:"لديك مشروع أو فكرة أو ترغب ببساطة في التواصل؟ يسعدني أن أسمع منك.",footerLine:"رؤية في التصميم. هدف في التنفيذ.",backTop:"العودة للأعلى ↑"
 }};
+Object.assign(translations.en,{
+ pageTitle:'Anas Qeshta | Software Engineering & Creative Portfolio',
+ metaDescription:'Anas Qeshta is a software engineering student interested in software development, UI/UX design, and creating thoughtful digital products.',
+ ogDescription:'Software engineering, development, UI/UX design, and digital product explorations by Anas Qeshta.',
+ portraitAlt:'Portrait of Anas Qeshta',heroChipOne:'SOFTWARE<br>ENGINEERING',heroChipTwo:'ASD<br>DIGITAL BRAND',portraitPortfolio:'PERSONAL PORTFOLIO / 2026',portraitTags:'CODE · DESIGN · INNOVATE',
+ heroBottomOne:'BASED ON CURIOSITY',heroBottomTwo:'ENGINEERING × CREATIVITY × VISION',
+ switchLanguage:'Switch language',menuOpen:'Open menu',menuClose:'Close menu',projectFilters:'Project filters',
+ whatsappAction:'Chat on WhatsApp',emailLabel:'EMAIL',
+ engineeringTag:'ENGINEERING',creativityTag:'CREATIVITY',entrepreneurTag:'ENTREPRENEURSHIP',
+ codeOverline:'THINK. CODE. CREATE.',asdSideOne:'INDEPENDENT THINKING',asdSideTwo:'COLLECTIVE CREATIVITY',philosophyOverline:'A NOTE TO THE FUTURE',
+ heroDesc:'I’m a software engineering student interested in software development and UI/UX design, exploring how technology and thoughtful design can shape useful digital experiences.',
+ aboutText:'I’m a software engineering student interested in software development and UI/UX design. I explore creative ways to turn ideas into useful digital products while continuously learning and improving my craft.',
+ aboutFocusEngineering:'Software Engineering',aboutFocusDevelopment:'Software Development',aboutFocusDesign:'UI/UX Design',aboutFocusCreative:'Creative Thinking',aboutFocusProducts:'Digital Products',aboutFocusLearning:'Continuous Learning',
+ engineeringText:'I enjoy learning how software works, practicing programming fundamentals, and approaching problems with curiosity and care.',
+ creativeText:'I’m interested in clear interfaces, considered visual systems, and user experiences that balance clarity with character.',
+ entrepreneurText:'Through ASD, I’m exploring how branding, design, and technology can come together to shape thoughtful digital experiences.',
+ engineeringFoot:'LEARN · BUILD · IMPROVE',creativeFoot:'IMAGINE · DESIGN · REFINE',entrepreneurFoot:'ENVISION · CREATE · GROW',
+ skillLanguages:'Programming Language',skillWeb:'Web Development',skillDesign:'Design & UI/UX',skillDesignText:'Interface Design · Prototyping · Visual Systems',skillTools:'Creative Tools',skillWorkflow:'Development Workflow',
+ whatsappLabel:'WHATSAPP',personalInstagramLabel:'PERSONAL INSTAGRAM',asdInstagramLabel:'ASD INSTAGRAM',
+ contactFormOverline:'A SIMPLE WAY TO REACH ME',contactFormTitle:'Start a conversation.',contactFormNote:'This form validates your details and prepares an email draft. It does not send messages directly.',
+ formName:'Name',formEmail:'Email',formSubject:'Subject',formMessage:'Message',prepareEmail:'Prepare email',openEmailApp:'Open your email app',
+ contactFormInvalid:'Please complete each field with a valid name, email address, subject, and message.',
+ contactFormReady:'Your email draft is ready. This site has no sending backend; open the email link below and send it from your email app.',
+ mailSubjectPrefix:'Portfolio inquiry',mailName:'Name',mailEmail:'Email',mailMessage:'Message'
+});
+Object.assign(translations.ar,{
+ pageTitle:'أنس قشطة | هندسة البرمجيات والأعمال الإبداعية',
+ metaDescription:'أنس قشطة، طالب هندسة برمجيات مهتم بتطوير البرمجيات وتصميم واجهات وتجارب المستخدم وبناء المنتجات الرقمية.',
+ ogDescription:'هندسة البرمجيات والتطوير وتصميم واجهات وتجارب المستخدم واستكشاف المنتجات الرقمية — أعمال أنس قشطة.',
+ portraitAlt:'صورة أنس قشطة',heroChipOne:'هندسة<br>البرمجيات',heroChipTwo:'علامة<br>ASD الرقمية',portraitPortfolio:'موقعي الشخصي / ٢٠٢٦',portraitTags:'برمجة · تصميم · ابتكار',
+ heroBottomOne:'مبني على الفضول',heroBottomTwo:'الهندسة × الإبداع × الرؤية',
+ switchLanguage:'تغيير اللغة',menuOpen:'فتح القائمة',menuClose:'إغلاق القائمة',projectFilters:'تصفية المشاريع',
+ whatsappAction:'تواصل عبر واتساب',emailLabel:'البريد الإلكتروني',
+ engineeringTag:'الهندسة',creativityTag:'الإبداع',entrepreneurTag:'ريادة الأعمال',
+ codeOverline:'فكّر. برمج. أبدع.',asdSideOne:'تفكير مستقل',asdSideTwo:'إبداع جماعي',philosophyOverline:'رسالة إلى المستقبل',
+ heroDesc:'أنا طالب هندسة برمجيات مهتم بتطوير البرمجيات وتصميم واجهات وتجارب المستخدم، وأستكشف كيف يمكن للتقنية والتصميم المدروس أن يقدّما تجارب رقمية مفيدة.',
+ aboutText:'أنا طالب هندسة برمجيات مهتم بتطوير البرمجيات وتصميم واجهات وتجارب المستخدم. أستكشف طرقاً إبداعية لتحويل الأفكار إلى منتجات رقمية مفيدة، مع مواصلة التعلم وتطوير مهاراتي.',
+ aboutFocusEngineering:'هندسة البرمجيات',aboutFocusDevelopment:'تطوير البرمجيات',aboutFocusDesign:'تصميم UI/UX',aboutFocusCreative:'التفكير الإبداعي',aboutFocusProducts:'المنتجات الرقمية',aboutFocusLearning:'التعلم المستمر',
+ engineeringText:'أستمتع بتعلم آلية عمل البرمجيات، وممارسة أساسيات البرمجة، والتعامل مع المشكلات بفضول واهتمام.',
+ creativeText:'أهتم بالواجهات الواضحة والأنظمة البصرية المدروسة وتجارب المستخدم التي توازن بين الوضوح والطابع المميز.',
+ entrepreneurText:'أستكشف من خلال ASD كيف يمكن للهوية والتصميم والتقنية أن تجتمع لصناعة تجارب رقمية مدروسة.',
+ engineeringFoot:'تعلّم · ابنِ · طوّر',creativeFoot:'تخيّل · صمّم · حسّن',entrepreneurFoot:'استكشف · أبدع · تطوّر',
+ skillLanguages:'لغة برمجة',skillWeb:'تطوير الويب',skillDesign:'التصميم وتجربة المستخدم',skillDesignText:'تصميم الواجهات · النماذج الأولية · الأنظمة البصرية',skillTools:'أدوات إبداعية',skillWorkflow:'أدوات وسير العمل',
+ whatsappLabel:'واتساب',personalInstagramLabel:'إنستغرام الشخصي',asdInstagramLabel:'إنستغرام ASD',
+ contactFormOverline:'طريقة سهلة للتواصل',contactFormTitle:'لنبدأ حواراً.',contactFormNote:'يتحقق هذا النموذج من بياناتك ويجهّز مسودة بريد إلكتروني، لكنه لا يرسل الرسائل مباشرة.',
+ formName:'الاسم',formEmail:'البريد الإلكتروني',formSubject:'الموضوع',formMessage:'الرسالة',prepareEmail:'تجهيز الرسالة',openEmailApp:'فتح تطبيق البريد',
+ contactFormInvalid:'يرجى تعبئة جميع الحقول باسم وبريد إلكتروني صحيحين، مع الموضوع والرسالة.',
+ contactFormReady:'مسودة البريد جاهزة. لا يملك هذا الموقع خدمة إرسال؛ افتح رابط البريد أدناه وأرسل الرسالة من تطبيقك.',
+ mailSubjectPrefix:'رسالة عبر الموقع',mailName:'الاسم',mailEmail:'البريد الإلكتروني',mailMessage:'الرسالة'
+});
 let currentLang='en';
 const langSwitch=document.getElementById('langSwitch');
 function setLanguage(lang){
  currentLang=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.innerHTML=translations[lang][key]});
+ document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const key=el.dataset.i18nAria;if(translations[lang][key])el.setAttribute('aria-label',translations[lang][key])});
+ document.querySelectorAll('[data-i18n-alt]').forEach(el=>{const key=el.dataset.i18nAlt;if(translations[lang][key])el.alt=translations[lang][key]});
+ document.title=translations[lang].pageTitle;
+ document.querySelector('meta[name="description"]').content=translations[lang].metaDescription;
+ document.getElementById('ogTitle').content=translations[lang].pageTitle;
+ document.getElementById('ogDescription').content=translations[lang].ogDescription;
+ document.getElementById('ogLocale').content=lang==='ar'?'ar_AR':'en_US';
+ document.querySelector('meta[name="twitter:title"]').content=translations[lang].pageTitle;
+ document.querySelector('meta[name="twitter:description"]').content=translations[lang].ogDescription;
  langSwitch.textContent=lang==='en'?'عربي':'English';
+ langSwitch.setAttribute('aria-label',translations[lang].switchLanguage);
+ menuToggle.setAttribute('aria-label',nav.classList.contains('open')?translations[lang].menuClose:translations[lang].menuOpen);
+ if(contactFormStatus.classList.contains('is-error'))contactFormStatus.textContent=translations[lang].contactFormInvalid;
+ if(contactFormStatus.classList.contains('is-success')){
+  contactFormStatus.textContent=translations[lang].contactFormReady;
+  updateContactDraft();
+ }
  renderProjects();
  updateGalleryLanguage();
 }
@@ -38,9 +104,18 @@ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entr
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 const progress=document.getElementById('scrollProgress');
 window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+'%'},{passive:true});
+const heroSection=document.querySelector('.hero');
+heroSection.addEventListener('pointermove',event=>{
+ if(event.pointerType!=='mouse')return;
+ const bounds=heroSection.getBoundingClientRect();
+ heroSection.style.setProperty('--pointer-x',`${event.clientX-bounds.left}px`);
+ heroSection.style.setProperty('--pointer-y',`${event.clientY-bounds.top}px`);
+ heroSection.classList.add('has-pointer');
+});
+heroSection.addEventListener('pointerleave',()=>heroSection.classList.remove('has-pointer'));
 const menuToggle=document.getElementById('menuToggle'),nav=document.getElementById('nav');
-menuToggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open))});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false')}));
+menuToggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',translations[currentLang][open?'menuClose':'menuOpen'])});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label',translations[currentLang].menuOpen)}));
 const projects=[
  {id:'asd-interfaces',title:{en:'Project One — ASD Interfaces',ar:'المشروع الأول — واجهات ASD'},description:{en:'Design and development of interfaces and a digital identity for the ASD project.',ar:'تصميم وتطوير واجهات وهوية رقمية لمشروع ASD'},category:'design',images:Array.from({length:15},(_,index)=>`assets/asd/${index+1}.png`)},
  {id:'brand-identity',title:{en:'Visual Identity & Branding',ar:'الهوية البصرية والتصميم الإبداعي'},description:{en:'A collection of creative work spanning visual identities, logo design, color direction, and cohesive brand design systems.',ar:'مجموعة من الأعمال الإبداعية التي تجمع بين بناء الهويات البصرية، تصميم الشعارات، اختيار الألوان، وتطوير أنظمة تصميم متكاملة للعلامات التجارية.'},category:'branding',cover:'assets/brg/03.jpeg',galleryLayout:'masonry',imageSizes:[[1086,1448],[1054,1492],[1054,1492],[1024,1535],[1179,588],[1254,1254],[1254,1254],[1240,1748],[856,1534]],images:Array.from({length:9},(_,index)=>`assets/brg/${String(index+1).padStart(2,'0')}.jpeg`)}
@@ -195,6 +270,42 @@ document.addEventListener('keydown',event=>{
   else if(event.key==='ArrowRight')setActiveImage(activeImageIndex+(currentLang==='ar'?-1:1));
  }
 });
+const contactForm=document.getElementById('contactForm');
+const contactFormStatus=document.getElementById('contactFormStatus');
+const contactFormMailLink=document.getElementById('contactFormMailLink');
+const contactFormFields=[...contactForm.querySelectorAll('[required]')];
+function updateContactDraft(){
+ const name=contactForm.elements.name.value.trim();
+ const email=contactForm.elements.email.value.trim();
+ const subject=contactForm.elements.subject.value.trim();
+ const message=contactForm.elements.message.value.trim();
+ const emailBody=`${translations[currentLang].mailName}: ${name}\n${translations[currentLang].mailEmail}: ${email}\n\n${translations[currentLang].mailMessage}:\n${message}`;
+ contactFormMailLink.href=`mailto:anasqeshta5@gmail.com?subject=${encodeURIComponent(`${translations[currentLang].mailSubjectPrefix}: ${subject}`)}&body=${encodeURIComponent(emailBody)}`;
+}
+contactForm.addEventListener('submit',event=>{
+ event.preventDefault();
+ const invalidField=contactFormFields.find(field=>!field.value.trim()||!field.checkValidity());
+ if(invalidField){
+  contactFormMailLink.hidden=true;
+  contactFormStatus.textContent=translations[currentLang].contactFormInvalid;
+  contactFormStatus.className='contact-form-status is-error';
+  invalidField.setAttribute('aria-invalid','true');
+  invalidField.focus();
+  invalidField.reportValidity();
+  return;
+ }
+ contactFormFields.forEach(field=>field.removeAttribute('aria-invalid'));
+ updateContactDraft();
+ contactFormMailLink.hidden=false;
+ contactFormStatus.textContent=translations[currentLang].contactFormReady;
+ contactFormStatus.className='contact-form-status is-success';
+});
+contactFormFields.forEach(field=>field.addEventListener('input',()=>{
+ field.removeAttribute('aria-invalid');
+ contactFormStatus.textContent='';
+ contactFormStatus.className='contact-form-status';
+ contactFormMailLink.hidden=true;
+}));
 renderProjects();
 updateGalleryLanguage();
 const sections=[...document.querySelectorAll('main section[id]')];

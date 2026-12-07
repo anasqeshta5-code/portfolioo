@@ -4,15 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080b14">
-  <meta name="description" content="Anas Qeshta — Software Engineering student, creative developer, and founder of ASD.">
-  <meta property="og:title" content="Anas Qeshta — Digital Mind. Creative Vision.">
-  <meta property="og:description" content="Engineering, creativity, and digital experiences.">
+  <meta name="author" content="Anas Qeshta">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Anas Qeshta is a software engineering student interested in software development, UI/UX design, and creating thoughtful digital products.">
+  <link rel="canonical" href="https://anasqeshta5-code.github.io/portfolioo/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:title" id="ogTitle" content="Anas Qeshta | Software Engineering & Creative Portfolio">
+  <meta property="og:description" id="ogDescription" content="Software engineering, development, UI/UX design, and digital product explorations by Anas Qeshta.">
   <meta property="og:type" content="website">
-  <title>Anas Qeshta — Digital Mind. Creative Vision.</title>
+  <meta property="og:url" content="https://anasqeshta5-code.github.io/portfolioo/">
+  <meta property="og:site_name" content="Anas Qeshta Portfolio">
+  <meta property="og:locale" id="ogLocale" content="en_US">
+  <meta property="og:image" content="https://anasqeshta5-code.github.io/portfolioo/assets/anas-portrait.webp">
+  <meta property="og:image:alt" content="Portrait of Anas Qeshta">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Anas Qeshta | Software Engineering & Creative Portfolio">
+  <meta name="twitter:description" content="Software engineering, development, UI/UX design, and digital product explorations by Anas Qeshta.">
+  <meta name="twitter:image" content="https://anasqeshta5-code.github.io/portfolioo/assets/anas-portrait.webp">
+  <title>Anas Qeshta | Software Engineering & Creative Portfolio</title>
+  <link rel="preload" as="image" href="assets/anas-portrait.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Anas Qeshta",
+    "url": "https://anasqeshta5-code.github.io/portfolioo/",
+    "jobTitle": "Software Engineering Student",
+    "description": "Software engineering student interested in software development, UI/UX design, and digital products.",
+    "knowsAbout": ["Software Engineering", "Software Development", "UI/UX Design", "Digital Products"],
+    "sameAs": ["https://www.instagram.com/anasqeshta07/"]
+  }
+  </script>
 </head>
 <body>
   <div class="noise"></div>
@@ -30,7 +56,7 @@
     <div class="nav-actions">
       <button class="lang-switch" id="langSwitch" type="button" aria-label="Switch language">عربي</button>
       <a class="nav-cta" href="#contact" data-i18n="letsTalk">Let's talk <span>↗</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
     </div>
   </header>
 
@@ -42,7 +68,7 @@
         <p class="hero-kicker" data-i18n="hello">Hello, I'm</p>
         <h1>ANAS<br><span class="outline">QESHTA</span><span class="hero-dot">.</span></h1>
         <h2 data-i18n="heroTitle">Digital mind.<br><em>Creative vision.</em></h2>
-        <p class="hero-desc" data-i18n="heroDesc">I’m a software engineering student and creative developer exploring the space where technology, design, and meaningful digital experiences meet.</p>
+        <p class="hero-desc" data-i18n="heroDesc">I’m a software engineering student interested in software development and UI/UX design, exploring how technology and thoughtful design can shape useful digital experiences.</p>
         <div class="hero-buttons">
           <a class="button primary" href="#projects" data-i18n="exploreWork">Explore my work <span>↗</span></a>
           <a class="button secondary" href="#contact" data-i18n="connect">Let’s connect</a>
@@ -51,15 +77,15 @@
       </div>
       <div class="hero-visual reveal delay-2">
         <div class="portrait-frame">
-          <div class="portrait-top"><span>ANAS QESHTA</span><span>PERSONAL PORTFOLIO / 2026</span></div>
-          <img src="assets/anas-portrait.webp" alt="Anas Qeshta in his creative coding workspace">
-          <div class="portrait-bottom"><span>CODE · DESIGN · INNOVATE</span><span class="live-dot">● <b data-i18n="building">BUILDING THE FUTURE</b></span></div>
+          <div class="portrait-top"><span>ANAS QESHTA</span><span data-i18n="portraitPortfolio">PERSONAL PORTFOLIO / 2026</span></div>
+          <img src="assets/anas-portrait.webp" alt="Portrait of Anas Qeshta" data-i18n-alt="portraitAlt" fetchpriority="high" decoding="async">
+          <div class="portrait-bottom"><span data-i18n="portraitTags">CODE · DESIGN · INNOVATE</span><span class="live-dot">● <b data-i18n="building">BUILDING THE FUTURE</b></span></div>
         </div>
-        <div class="floating-chip chip-code"><span class="chip-icon">&lt;/&gt;</span><span>CREATIVE<br>DEVELOPER</span></div>
-        <div class="floating-chip chip-asd"><span class="chip-icon">✳</span><span>FOUNDER<br>OF ASD</span></div>
+        <div class="floating-chip chip-code"><span class="chip-icon">&lt;/&gt;</span><span data-i18n="heroChipOne">SOFTWARE<br>ENGINEERING</span></div>
+        <div class="floating-chip chip-asd"><span class="chip-icon">✳</span><span data-i18n="heroChipTwo">ASD<br>DIGITAL BRAND</span></div>
         <div class="visual-index">AQ—001</div>
       </div>
-      <div class="hero-bottom"><span>BASED ON CURIOSITY</span><span>ENGINEERING × CREATIVITY × VISION</span><span>© <span class="year"></span></span></div>
+      <div class="hero-bottom"><span data-i18n="heroBottomOne">BASED ON CURIOSITY</span><span data-i18n="heroBottomTwo">ENGINEERING × CREATIVITY × VISION</span><span>© <span class="year"></span></span></div>
     </section>
 
     <section class="intro section" id="about">
@@ -68,9 +94,17 @@
         <p class="overline" data-i18n="aboutOverline">BEYOND THE CODE</p>
         <h2 data-i18n="aboutTitle">I turn curiosity<br>into <span class="gradient-text">possibility.</span></h2>
         <div class="intro-bottom">
-          <p data-i18n="aboutText">I’m Anas Qeshta — a software engineering student with a strong interest in development, visual design, and the craft of building digital products. I enjoy learning, experimenting, and bringing ideas to life through technology.</p>
+          <p data-i18n="aboutText">I’m a software engineering student interested in software development and UI/UX design. I explore creative ways to turn ideas into useful digital products while continuously learning and improving my craft.</p>
           <div class="quote-mark">“</div>
           <p class="quote" data-i18n="quote">Great things begin with a simple idea. Exceptional things happen when you build it.</p>
+        </div>
+        <div class="about-focus reveal">
+          <span data-i18n="aboutFocusEngineering">Software Engineering</span>
+          <span data-i18n="aboutFocusDevelopment">Software Development</span>
+          <span data-i18n="aboutFocusDesign">UI/UX Design</span>
+          <span data-i18n="aboutFocusCreative">Creative Thinking</span>
+          <span data-i18n="aboutFocusProducts">Digital Products</span>
+          <span data-i18n="aboutFocusLearning">Continuous Learning</span>
         </div>
       </div>
     </section>
@@ -79,9 +113,9 @@
       <div class="section-label reveal"><span>02</span><span data-i18n="identityLabel">THREE DIMENSIONS</span></div>
       <div class="section-heading reveal"><p class="overline" data-i18n="identityOverline">HOW I THINK & CREATE</p><h2 data-i18n="identityTitle">One mind.<br><span class="gradient-text">Three dimensions.</span></h2></div>
       <div class="identity-grid">
-        <article class="identity-card reveal"><div class="card-number">01 / ENGINEERING</div><div class="identity-icon">&lt;/&gt;</div><h3 data-i18n="engineering">Engineering Mind</h3><p data-i18n="engineeringText">Logic, problem-solving, programming, and the curiosity to understand how things work under the surface.</p><div class="card-foot"><span>THINK · BUILD · IMPROVE</span><span>↗</span></div></article>
-        <article class="identity-card featured reveal delay-1"><div class="card-number">02 / CREATIVITY</div><div class="identity-icon">✳</div><h3 data-i18n="creative">Creative Vision</h3><p data-i18n="creativeText">A passion for clean interfaces, thoughtful visual systems, and experiences that feel as good as they work.</p><div class="card-foot"><span>IMAGINE · DESIGN · REFINE</span><span>↗</span></div></article>
-        <article class="identity-card reveal delay-2"><div class="card-number">03 / ENTREPRENEURSHIP</div><div class="identity-icon">↗</div><h3 data-i18n="entrepreneur">Entrepreneurial Spirit</h3><p data-i18n="entrepreneurText">Building a brand, exploring ideas, and turning creative ambition into meaningful work through ASD.</p><div class="card-foot"><span>ENVISION · CREATE · GROW</span><span>↗</span></div></article>
+        <article class="identity-card reveal"><div class="card-number">01 / <span data-i18n="engineeringTag">ENGINEERING</span></div><div class="identity-icon">&lt;/&gt;</div><h3 data-i18n="engineering">Engineering Mind</h3><p data-i18n="engineeringText">I enjoy learning how software works, practicing programming fundamentals, and approaching problems with curiosity and care.</p><div class="card-foot"><span data-i18n="engineeringFoot">LEARN · BUILD · IMPROVE</span><span>↗</span></div></article>
+        <article class="identity-card featured reveal delay-1"><div class="card-number">02 / <span data-i18n="creativityTag">CREATIVITY</span></div><div class="identity-icon">✳</div><h3 data-i18n="creative">Creative Vision</h3><p data-i18n="creativeText">I’m interested in clear interfaces, considered visual systems, and user experiences that balance clarity with character.</p><div class="card-foot"><span data-i18n="creativeFoot">IMAGINE · DESIGN · REFINE</span><span>↗</span></div></article>
+        <article class="identity-card reveal delay-2"><div class="card-number">03 / <span data-i18n="entrepreneurTag">ENTREPRENEURSHIP</span></div><div class="identity-icon">↗</div><h3 data-i18n="entrepreneur">Entrepreneurial Spirit</h3><p data-i18n="entrepreneurText">Through ASD, I’m exploring how branding, design, and technology can come together to shape thoughtful digital experiences.</p><div class="card-foot"><span data-i18n="entrepreneurFoot">ENVISION · CREATE · GROW</span><span>↗</span></div></article>
       </div>
     </section>
 
@@ -90,11 +124,11 @@
       <div class="skills-layout">
         <div class="section-heading reveal"><p class="overline" data-i18n="skillsOverline">MY CREATIVE TOOLKIT</p><h2 data-i18n="skillsTitle">Curiosity is<br>my <span class="gradient-text">stack.</span></h2><p class="muted" data-i18n="skillsText">A growing toolkit shaped by practice, experimentation, and continuous learning.</p></div>
         <div class="skill-panel reveal delay-1">
-          <div class="skill-row"><span>01</span><div><b>Development</b><p>HTML · CSS · JavaScript · React <small data-i18n="editableSkills">Professional</small></p></div><span class="skill-arrow">↗</span></div>
-          <div class="skill-row"><span>02</span><div><b>Design & UI/UX</b><p>Interface Design · Prototyping · Visual Systems</p></div><span class="skill-arrow">↗</span></div>
-          <div class="skill-row"><span>03</span><div><b>Creative Tools</b><p>Figma · Adobe Tools · Canva</p></div><span class="skill-arrow">↗</span></div>
-          <div class="skill-row"><span>04</span><div><b>Workflow</b><p>Git · GitHub · VS Code</p></div><span class="skill-arrow">↗</span></div>
-          
+          <div class="skill-row"><span>01</span><div><b data-i18n="skillLanguages">Programming Language</b><p>JavaScript</p></div><span class="skill-arrow">↗</span></div>
+          <div class="skill-row"><span>02</span><div><b data-i18n="skillWeb">Web Development</b><p>HTML · CSS · React</p></div><span class="skill-arrow">↗</span></div>
+          <div class="skill-row"><span>03</span><div><b data-i18n="skillDesign">Design & UI/UX</b><p data-i18n="skillDesignText">Interface Design · Prototyping · Visual Systems</p></div><span class="skill-arrow">↗</span></div>
+          <div class="skill-row"><span>04</span><div><b data-i18n="skillTools">Creative Tools</b><p>Figma · Adobe Tools · Canva</p></div><span class="skill-arrow">↗</span></div>
+          <div class="skill-row"><span>05</span><div><b data-i18n="skillWorkflow">Development Workflow</b><p>Git · GitHub · VS Code</p></div><span class="skill-arrow">↗</span></div>
         </div>
       </div>
     </section>
@@ -102,7 +136,7 @@
     <section class="code-section section">
       <div class="section-label reveal"><span>04</span><span data-i18n="codeLabel">A GLIMPSE INTO MY PROCESS</span></div>
       <div class="code-layout">
-        <div class="code-intro reveal"><p class="overline">THINK. CODE. CREATE.</p><h2 data-i18n="codeTitle">Ideas become<br><span class="gradient-text">interfaces.</span></h2><p data-i18n="codeText">A small window into the mindset behind every digital experience: start with a clear idea, write thoughtful code, and keep refining.</p></div>
+        <div class="code-intro reveal"><p class="overline" data-i18n="codeOverline">THINK. CODE. CREATE.</p><h2 data-i18n="codeTitle">Ideas become<br><span class="gradient-text">interfaces.</span></h2><p data-i18n="codeText">A small window into the mindset behind every digital experience: start with a clear idea, write thoughtful code, and keep refining.</p></div>
         <div class="editor reveal delay-1"><div class="editor-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>anas-vision.js</span><span class="editor-status">● <b>READY</b></span></div><pre><code><span class="code-purple">const</span> <span class="code-blue">creator</span> = {
   name: <span class="code-green">"Anas Qeshta"</span>,
   mindset: <span class="code-green">"Always learning"</span>,
@@ -123,7 +157,7 @@
     <section class="projects section" id="projects">
       <div class="section-label reveal"><span>05</span><span data-i18n="projectsLabel">SELECTED WORK</span></div>
       <div class="projects-head reveal"><div><p class="overline" data-i18n="projectsOverline">MADE WITH INTENTION</p><h2 data-i18n="projectsTitle">Ideas in<br><span class="gradient-text">progress.</span></h2></div><p data-i18n="projectsText">Explore selected projects and open a project to view its gallery.</p></div>
-      <div class="project-filters reveal" role="group" aria-label="Project filters"><button class="filter active" data-filter="all" data-i18n="filterAll">All</button><button class="filter" data-filter="development" data-i18n="filterDev">Development</button><button class="filter" data-filter="design" data-i18n="filterDesign">Design</button><button class="filter" data-filter="branding" data-i18n="filterBrand">Branding</button></div>
+      <div class="project-filters reveal" role="group" aria-label="Project filters" data-i18n-aria="projectFilters"><button class="filter active" data-filter="all" data-i18n="filterAll">All</button><button class="filter" data-filter="development" data-i18n="filterDev">Development</button><button class="filter" data-filter="design" data-i18n="filterDesign">Design</button><button class="filter" data-filter="branding" data-i18n="filterBrand">Branding</button></div>
       <div class="project-grid" id="projectGrid" aria-live="polite"></div>
     </section>
 
@@ -131,18 +165,18 @@
       <div class="asd-backdrop">ASD</div>
       <div class="section-label reveal"><span>06</span><span data-i18n="asdLabel">A BRAND WITH A VISION</span></div>
       <div class="asd-content reveal">
-        <div class="asd-logo-wrap"><img src="assets/asd-logo.png" alt="ASD — official logo"></div>
+        <div class="asd-logo-wrap"><img src="assets/asd-logo.png" alt="ASD — official logo" loading="lazy" decoding="async"></div>
         <p class="overline">ADVANCED SOFTWARE DEVELOPMENT</p>
         <h2 data-i18n="asdTitle">Beyond ideas.<br><span class="gradient-text">Into innovation.</span></h2>
         <p data-i18n="asdText">ASD is my creative digital brand — a space for design, technology, and building thoughtful digital experiences. A growing vision with room for bigger ideas.</p>
-        <a class="button primary" href="https://www.instagram.com/asd_.it/" target="_blank" rel="noopener"><span data-i18n="discoverAsd">Discover ASD</span> <span>↗</span></a>
+        <a class="button primary" href="https://www.instagram.com/asd_.it?dmpr=MWJ6dDd2Z2Q0OW05cQ==" target="_blank" rel="noopener"><span data-i18n="discoverAsd">Discover ASD</span> <span>↗</span></a>
       </div>
-      <div class="asd-side-note">INDEPENDENT THINKING<br>COLLECTIVE CREATIVITY</div>
+      <div class="asd-side-note"><span data-i18n="asdSideOne">INDEPENDENT THINKING</span><br><span data-i18n="asdSideTwo">COLLECTIVE CREATIVITY</span></div>
     </section>
 
     <section class="philosophy section">
       <div class="section-label reveal"><span>07</span><span data-i18n="philosophyLabel">A PERSONAL PHILOSOPHY</span></div>
-      <div class="philosophy-content reveal"><p class="overline">A NOTE TO THE FUTURE</p><h2 data-i18n="philosophy">I don't just want to use technology. <span>I want to create with it, shape it, and build something that matters.</span></h2><div class="philosophy-sign">— ANAS QESHTA</div></div>
+      <div class="philosophy-content reveal"><p class="overline" data-i18n="philosophyOverline">A NOTE TO THE FUTURE</p><h2 data-i18n="philosophy">I don't just want to use technology. <span>I want to create with it, shape it, and build something that matters.</span></h2><div class="philosophy-sign">— ANAS QESHTA</div></div>
     </section>
 
     <section class="contact section" id="contact">
@@ -150,17 +184,35 @@
       <div class="contact-layout">
         <div class="contact-copy reveal"><p class="overline" data-i18n="contactOverline">HAVE AN IDEA?</p><h2 data-i18n="contactTitle">Let's build<br><span class="gradient-text">what's next.</span></h2><p data-i18n="contactText">Have a project, an idea, or simply want to connect? My inbox is open.</p><a class="email-link" href="mailto:anasqeshta5@gmail.com">anasqeshta5@gmail.com <span>↗</span></a></div>
         <div class="contact-links reveal delay-1">
-          <a class="contact-link" href="https://wa.me/972592585938" target="_blank" rel="noopener"><span class="contact-icon">◉</span><span><small>WHATSAPP</small><b>+972 59-258-5938</b></span><span class="link-arrow">↗</span></a>
-          <a class="contact-link" href="https://www.instagram.com/anasqeshta07/" target="_blank" rel="noopener"><span class="contact-icon">◎</span><span><small>PERSONAL INSTAGRAM</small><b>@anasqeshta07</b></span><span class="link-arrow">↗</span></a>
-          <a class="contact-link" href="https://www.instagram.com/asd_.it/" target="_blank" rel="noopener"><span class="contact-icon">✳</span><span><small>ASD INSTAGRAM</small><b>@asd_.it</b></span><span class="link-arrow">↗</span></a>
-          <a class="contact-link" href="mailto:anasqeshta5@gmail.com"><span class="contact-icon">✉</span><span><small>EMAIL</small><b>anasqeshta5@gmail.com</b></span><span class="link-arrow">↗</span></a>
+          <a class="contact-link" href="https://wa.me/972592585938" target="_blank" rel="noopener"><span class="contact-icon">◉</span><span><small data-i18n="whatsappLabel">WHATSAPP</small><b dir="ltr">+972 59-258-5938</b></span><span class="link-arrow">↗</span></a>
+          <a class="contact-link" href="https://www.instagram.com/anasqeshta07?jplx=MTRnbjVmdHRkcWJ2OA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener"><span class="contact-icon">◎</span><span><small data-i18n="personalInstagramLabel">PERSONAL INSTAGRAM</small><b dir="ltr">@anasqeshta07</b></span><span class="link-arrow">↗</span></a>
+          <a class="contact-link" href="https://www.instagram.com/asd_.it?dmpr=MWJ6dDd2Z2Q0OW05cQ==" target="_blank" rel="noopener"><span class="contact-icon">✳</span><span><small data-i18n="asdInstagramLabel">ASD INSTAGRAM</small><b dir="ltr">@asd_.it</b></span><span class="link-arrow">↗</span></a>
+          <a class="contact-link" href="mailto:anasqeshta5@gmail.com"><span class="contact-icon">✉</span><span><small data-i18n="emailLabel">EMAIL</small><b dir="ltr">anasqeshta5@gmail.com</b></span><span class="link-arrow">↗</span></a>
         </div>
       </div>
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <div class="contact-form-heading">
+          <p class="overline" data-i18n="contactFormOverline">A SIMPLE WAY TO REACH ME</p>
+          <h3 data-i18n="contactFormTitle">Start a conversation.</h3>
+          <p data-i18n="contactFormNote">This form validates your details and prepares an email draft. It does not send messages directly.</p>
+        </div>
+        <div class="contact-form-grid">
+          <label><span data-i18n="formName">Name</span><input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+          <label><span data-i18n="formEmail">Email</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label class="form-subject"><span data-i18n="formSubject">Subject</span><input name="subject" type="text" maxlength="140" required></label>
+          <label class="form-message"><span data-i18n="formMessage">Message</span><textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+        </div>
+        <div class="contact-form-actions">
+          <button class="button primary" type="submit" data-i18n="prepareEmail">Prepare email <span>↗</span></button>
+          <p class="contact-form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
+          <a class="contact-form-mail" id="contactFormMailLink" href="mailto:anasqeshta5@gmail.com" hidden data-i18n="openEmailApp">Open your email app</a>
+        </div>
+      </form>
     </section>
   </main>
 
   <footer class="footer"><a class="wordmark" href="#home"><span class="mark">AQ</span><span>ANAS<span class="blue">.</span></span></a><p data-i18n="footerLine">Designed with vision. Built with purpose.</p><span>© <span class="year"></span> ANAS QESHTA</span><a href="#home" class="back-top" data-i18n="backTop">BACK TO TOP ↑</a></footer>
-  <a class="floating-whatsapp" href="https://wa.me/972592585938" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+  <a class="floating-whatsapp" href="https://wa.me/972592585938" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-i18n-aria="whatsappAction">✆</a>
   <div class="project-modal" id="projectModal" hidden>
     <section class="project-dialog" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
       <header class="project-dialog-head"><span class="project-modal-label" data-i18n="projectDetails">PROJECT DETAILS</span><button class="modal-close" id="closeProjectModal" type="button" aria-label="Close project details">×</button></header>
@@ -187,6 +239,6 @@
     <button class="gallery-arrow gallery-next" id="nextLightboxImage" type="button" aria-label="Next image">›</button>
     <span class="gallery-counter" id="lightboxCounter"></span>
   </div>
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
